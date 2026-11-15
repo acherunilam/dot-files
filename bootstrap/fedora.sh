@@ -353,6 +353,9 @@ if [[ $HAS_GUI -eq 1 ]]; then
 	sudo dnf install -y fedora-workstation-repositories ||
 		error "Google Chrome repo install failed"
 	sudo dnf config-manager setopt google-chrome.enabled=1
+	# Sunshine
+	sudo dnf copr enable -y lizardbyte/stable ||
+		error "Sunshine repo install failed"
 
 	GUI_APPS=(
 		1password
@@ -360,11 +363,16 @@ if [[ $HAS_GUI -eq 1 ]]; then
 		google-chrome-stable
 		kitty
 		piper
+		Sunshine
 		vlc
 		wireshark
 	)
 	sudo dnf install -y "${GUI_APPS[@]}" ||
 		error "GUI package install failed"
+
+	# Sunshine
+	sudo -iu "$USER_NAME" bash -c 'mkdir -p ~/.config/sunshine && printf "capture = kms\n" >~/.config/sunshine/sunshine.conf && printf "%s\n" "{\"env\":{},\"apps\":[{\"name\":\"Desktop\",\"image-path\":\"desktop.png\"}]}" >~/.config/sunshine/apps.json'
+	sudo systemctl --global enable app-dev.lizardbyte.app.Sunshine.service
 fi
 
 ################################################################################
