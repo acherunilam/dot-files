@@ -86,6 +86,7 @@ CLI_APPS=(
 	iodine
 	iperf3
 	ipinfo-cli
+	jfarcand/tap/mirroir-mcp
 	john-jumbo
 	jq
 	launchctl-completion
