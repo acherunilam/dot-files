@@ -392,6 +392,7 @@ if [[ $HAS_NVIDIA -eq 1 ]]; then
 		error "Nvidia package install failed"
 	# To account for a bug where autoremove might wrongly remove the package.
 	sudo dnf mark user akmod-nvidia
+	# Build missing kmods before reboot, since the boot-time build runs after the old module has loaded.
 	sudo systemctl enable --now akmods-shutdown.service
 fi
 
