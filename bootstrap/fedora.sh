@@ -391,7 +391,7 @@ if [[ $HAS_NVIDIA -eq 1 ]]; then
 	sudo dnf install -y "${NVIDIA_APPS[@]}" ||
 		error "Nvidia package install failed"
 	# To account for a bug where autoremove might wrongly remove the package.
-	sudo dnf mark install akmod-nvidia
+	sudo dnf mark user akmod-nvidia
 	sudo systemctl enable --now akmods-shutdown.service
 fi
 
