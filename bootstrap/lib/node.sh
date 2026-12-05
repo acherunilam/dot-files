@@ -10,7 +10,7 @@ PKGS=(
 	tonal
 )
 if [[ "$OSTYPE" == "darwin"* ]]; then
-	PKGS+=(apple-photos-mcp)
+	PKGS+=(apple-photos-mcp rea-agents)
 fi
 PREFIX="$HOME/.npm-packages"
 # Reinstalling an up-to-date package wipes state kept in its directory.
