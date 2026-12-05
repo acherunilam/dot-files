@@ -92,6 +92,7 @@ CLI_APPS=(
 	jfarcand/tap/mirroir-mcp
 	john-jumbo
 	jq
+	kuna
 	launchctl-completion
 	lynis
 	mariadb
