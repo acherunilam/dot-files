@@ -114,7 +114,6 @@ CLI_APPS=(
 	open-completion
 	openclaw/tap/peekaboo
 	openjdk
-	openjdk@25
 	openssh
 	opus-tools
 	p7zip
