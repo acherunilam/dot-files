@@ -210,6 +210,7 @@ GUI_APPS=(
 	cleanshot
 	contexts
 	copilot-money
+	cutter
 	daisydisk
 	discord
 	docker-desktop
