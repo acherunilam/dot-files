@@ -27,12 +27,14 @@ CLI_APPS=(
 	amass
 	ansible
 	ansible-lint
+	apktool
 	aria2
 	bash
 	bash-completion@2
 	bat
 	bettercap
 	bind
+	binutils
 	binwalk
 	blueutil
 	brightness
@@ -65,6 +67,7 @@ CLI_APPS=(
 	gdown
 	gdrive
 	gh
+	ghidra
 	git
 	git-extras
 	gnu-sed
@@ -111,6 +114,7 @@ CLI_APPS=(
 	open-completion
 	openclaw/tap/peekaboo
 	openjdk
+	openjdk@25
 	openssh
 	opus-tools
 	p7zip
@@ -131,6 +135,7 @@ CLI_APPS=(
 	rename
 	restic
 	ripgrep
+	rizin
 	rsync
 	rustup
 	shellcheck
@@ -161,6 +166,7 @@ CLI_APPS=(
 	vapoursynth
 	vapoursynth-mvtools
 	vim
+	wabt
 	wakeonlan
 	watch
 	wget
@@ -168,6 +174,7 @@ CLI_APPS=(
 	winetricks
 	xq
 	xz
+	yara
 	ykman
 	yq
 	yt-dlp
