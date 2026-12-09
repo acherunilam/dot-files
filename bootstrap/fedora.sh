@@ -425,6 +425,9 @@ latest="$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort -V | 
 reason="$(
 	[[ "$(uname -r)" != "$latest" ]] && echo "kernel $latest"
 	[[ -e /run/reboot-required ]] && echo "requested $(stat -c %Y /run/reboot-required) $(head -n 1 /run/reboot-required)"
+	[[ -r /sys/module/nvidia/version ]] &&
+		[[ "$(cat /sys/module/nvidia/version)" != "$(modinfo -F version nvidia 2>/dev/null)" ]] &&
+		echo "nvidia $(modinfo -F version nvidia 2>/dev/null)"
 	fwupdmgr get-devices --json 2>/dev/null |
 		jq -r '.Devices[]? | select(.UpdateState == 4) | "firmware \(.DeviceId) \(.Version)"'
 )"
@@ -440,7 +443,7 @@ EOF
 sudo chmod 755 /usr/local/sbin/reboot-if-needed
 sudo tee /etc/systemd/system/reboot-if-needed.service <<EOF
 [Unit]
-Description=Reboot if a new kernel or firmware is pending
+Description=Reboot if a new kernel, NVIDIA driver or firmware is pending
 
 [Service]
 Type=oneshot
@@ -448,7 +451,7 @@ ExecStart=/usr/local/sbin/reboot-if-needed
 EOF
 sudo tee /etc/systemd/system/reboot-if-needed.timer <<EOF
 [Unit]
-Description=Reboot window for pending kernel and firmware updates
+Description=Reboot window for pending kernel, NVIDIA driver and firmware updates
 
 [Timer]
 OnCalendar=*-*-* 03:00
