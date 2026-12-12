@@ -238,6 +238,7 @@ GUI_APPS=(
 	keycastr
 	logitech-g-hub
 	loopback
+	macpacker
 	meta
 	mitmproxy
 	monodraw
@@ -260,7 +261,6 @@ GUI_APPS=(
 	tailscale-app
 	telegram
 	textual
-	the-unarchiver
 	tor-browser
 	visual-studio-code
 	vlc
