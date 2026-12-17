@@ -117,7 +117,6 @@ CLI_APPS=(
 	openjdk
 	openssh
 	opus-tools
-	p7zip
 	pandoc
 	parallel
 	pdfgrep
@@ -138,6 +137,7 @@ CLI_APPS=(
 	rizin
 	rsync
 	rustup
+	sevenzip
 	shellcheck
 	shfmt
 	smartmontools
