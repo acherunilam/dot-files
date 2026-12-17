@@ -216,7 +216,7 @@ download() {
 #       extract <file>
 #
 # Dependencies:
-#       dnf install binutils bsdtar cabextract p7zip p7zip-plugins unrar xz zstd
+#       dnf install binutils bsdtar cabextract 7zip unrar xz zstd
 extract() {
 	if [[ -f "$1" ]]; then
 		case "$1" in
