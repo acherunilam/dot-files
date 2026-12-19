@@ -389,8 +389,10 @@ pbcopy() {
 # Usage:
 #       pipp
 pipp() {
-	command curl -q -s -m2 https://ipv4.icanhazip.com
-	command curl -q -s -m2 https://ipv6.icanhazip.com
+	local failed=1
+	command curl -q -f -s -m2 https://ipv4.icanhazip.com && failed=0
+	command curl -q -f -s -m2 https://ipv6.icanhazip.com && failed=0
+	return $failed
 }
 
 # Convert numbers to percentage.
