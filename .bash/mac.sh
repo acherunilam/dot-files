@@ -25,10 +25,6 @@ export LSCOLORS=gxfxbEaEBxxEhEhBaDaCaD
 # auditing and password recovery tool.
 prepend_path PATH "$HOMEBREW_PREFIX/share/john/"
 
-# Load Metasploit (https://github.com/rapid7/metasploit-framework), a
-# penetration testing framework.
-prepend_path PATH "/opt/metasploit-framework/bin"
-
 # Load Secretive (https://github.com/maxgoedjen/secretive), a Secure
 # Enclave-based SSH Agent.
 # export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
