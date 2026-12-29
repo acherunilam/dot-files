@@ -200,6 +200,7 @@ GUI_APPS=(
 	audio-hijack
 	balenaetcher
 	bartender
+	betterdisplay
 	bettertouchtool
 	bit-slicer
 	bricklink-studio
